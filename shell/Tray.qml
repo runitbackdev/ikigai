@@ -7,12 +7,12 @@ import Quickshell.Services.SystemTray
 // The rail button owns the tray item instead — its menu folds into the task menu, and
 // its icon rides the button as a badge, since that is where Discord draws its unread
 // mark (it never sets NeedsAttention; it swaps the pixmap). Matching is by SNI id
-// prefix: Steam's is "steam", Discord's carries a counter ("discord_status_icon_1").
+// prefix: Steam's is "steam", Discord Phoenix's is its app id ("com.discord.libdiscord").
 Singleton {
     id: root
 
     readonly property var owners: ({
-        "discord": "com.discord.libdiscord",
+        "com.discord.libdiscord": "com.discord.libdiscord",
         "steam": "steam"
     })
 
