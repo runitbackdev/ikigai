@@ -27,7 +27,7 @@ Singleton {
         "zen": "brand:zen",
         "dev.zed.Zed": "brand:zed",
         "com.github.th-ch.youtube-music": "youtube-logo",
-        "discord": "discord-logo",
+        "com.discord.libdiscord": "discord-logo",
         "steam": "steam-logo",
         "com.system76.CosmicSettings": "gear",
         // Not installed by Ikigai, but Phosphor has their marks: by the native app_id, and

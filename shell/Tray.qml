@@ -12,7 +12,7 @@ Singleton {
     id: root
 
     readonly property var owners: ({
-        "discord": "discord",
+        "discord": "com.discord.libdiscord",
         "steam": "steam"
     })
 

@@ -39,7 +39,6 @@ in
       zen
       zed
       zed-editor
-      discord
       discord-phoenix
       pear-desktop
       docker-compose

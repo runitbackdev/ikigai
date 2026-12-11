@@ -1,7 +1,7 @@
 {
   "pinned": {
     "top": ["com.mitchellh.ghostty", "zen", "dev.zed.Zed"],
-    "bottom": ["com.github.th-ch.youtube-music", "discord"]
+    "bottom": ["com.github.th-ch.youtube-music", "com.discord.libdiscord"]
   },
   "icons": {},
   "autohide": true,
