@@ -20,4 +20,7 @@ final: prev: {
   # nixpkgs ships Zed's binary as zeditor (zed is ZFS's event daemon). Zed's own installer,
   # the Super+E shortcut, EDITOR and every doc say zed; this makes that name true here too.
   zed = final.writeShellScriptBin "zed" ''exec ${final.zed-editor}/bin/zeditor "$@"'';
+
+  # TEMPORARY until NixOS/nixpkgs#600743 merges: the PR's package, built on our nixpkgs.
+  discord-phoenix = final.callPackage "${inputs.discord-phoenix-pr}/pkgs/by-name/di/discord-phoenix/package.nix" { };
 }

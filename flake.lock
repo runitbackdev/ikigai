@@ -1,5 +1,22 @@
 {
   "nodes": {
+    "discord-phoenix-pr": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796989200,
+        "narHash": "sha256-Ku6O9Je7w0oTVuDX57XrkTYoXzgbni2z4nZjn/aZBJY=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "5e392d683bf8d81462b23a7891e93151b51e63b2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "pull/600743/head",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -38,6 +55,7 @@
     },
     "root": {
       "inputs": {
+        "discord-phoenix-pr": "discord-phoenix-pr",
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs",
         "zen-browser": "zen-browser"

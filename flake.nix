@@ -13,6 +13,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
     };
+    # TEMPORARY: Discord Phoenix before nixpkgs has it (NixOS/nixpkgs#600743). Only its
+    # package files are used, built against our nixpkgs; drop this once the PR lands.
+    discord-phoenix-pr = {
+      url = "github:NixOS/nixpkgs/pull/600743/head";
+      flake = false;
+    };
   };
 
   # The binary cache CI fills (.github/workflows/ci.yml): the compositor fork, the session
@@ -28,6 +34,7 @@
       nixpkgs,
       home-manager,
       zen-browser,
+      discord-phoenix-pr,
     }:
     let
       system = "x86_64-linux";

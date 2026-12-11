@@ -40,7 +40,7 @@ in
       zed
       zed-editor
       discord
-      discord-canary
+      discord-phoenix
       pear-desktop
       docker-compose
       lazydocker
