@@ -13,5 +13,6 @@
   "telemetry": { "diagnostics": false, "metrics": false },
   "terminal": { "font_family": "JetBrainsMono Nerd Font", "shell": "system" },
   "git": { "inline_blame": { "enabled": true } },
-  "inlay_hints": { "enabled": true }
+  "inlay_hints": { "enabled": true },
+  "languages": { "Nix": { "language_servers": ["nixd", "!nil"] } }
 }
