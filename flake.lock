@@ -3,11 +3,11 @@
     "discord-phoenix-pr": {
       "flake": false,
       "locked": {
-        "lastModified": 1796989200,
-        "narHash": "sha256-Ku6O9Je7w0oTVuDX57XrkTYoXzgbni2z4nZjn/aZBJY=",
+        "lastModified": 1797066900,
+        "narHash": "sha256-d1BwTvIYiKL31RN4Us8J5LMQzuBpiXR5/m1YEpGEEf8=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "5e392d683bf8d81462b23a7891e93151b51e63b2",
+        "rev": "11b9cf58693bd170ba52d0f7d85fac1e5908307f",
         "type": "github"
       },
       "original": {

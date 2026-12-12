@@ -26,7 +26,11 @@ final: prev: {
   # sandbox that hop is /.host-etc/localtime, so Discord fell back to UTC. TZ spells it out.
   discord-phoenix =
     let
-      unwrapped = final.callPackage "${inputs.discord-phoenix-pr}/pkgs/by-name/di/discord-phoenix/package.nix" { };
+      unwrapped = final.callPackage "${inputs.discord-phoenix-pr}/pkgs/by-name/di/discord-phoenix/package.nix" {
+        # PTB over stable: Phoenix moves fast and stable lags far behind. Not canary: Nix
+        # pins one snapshot until the next flake update, so an untested build would stick.
+        channel = "ptb";
+      };
     in
     final.symlinkJoin {
       inherit (unwrapped) name version meta;
