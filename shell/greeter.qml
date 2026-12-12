@@ -1,4 +1,5 @@
 //@ pragma IconTheme Cosmic
+//@ pragma DropExpensiveFonts
 import Quickshell
 import Quickshell.Wayland
 import QtQuick
