@@ -21,6 +21,22 @@ pins it; the portal and daemon forks untouched, the flake installs nixpkgs' 1.11
 Smithay-pin commit is gone, upstream's own pin is past the merged fix; upstream grouped cursor
 hiding into `cursor_hide` and reworked the cursor module, which only moved the pan-cursor
 test; the build moved from make to just. Nothing upstream since touches an entry below.
+Rebased again on 2026-12-12 (cosmic-comp 5035d8af, 37 commits past epoch-1.12.0, which nixpkgs
+ships; the other forks untouched and still not consumed). Six conflicts, all where upstream had
+rewritten the lines next to ours: the cursor loader now takes its names from cursor-icon's
+`alt_names` (the pan shapes go through the same `cursor_names`), `cursor_size` landed beside
+the autoscroll config arm, `add_output` takes the seats and the zoom state, and the output a
+seat falls back to when its own is unplugged is upstream's built-in panel, after the
+configured primary and before the first one added. Upstream moved keyboard focus on a click
+from the press to the release (4e0995f9); a middle press held back for autoscroll takes
+focus the same way. Upstream ec674cd7 repairs focus when nothing is focused and a session
+lock is up, which is the entry "Keyboard focus never reaches a lock surface" below;
+`shell/Lock.qml` keeps its exclusive layer until that has been seen to work without it.
+Upstream now reads the cursor theme from the COSMIC theme first (85a8874a) and
+`XCURSOR_THEME` only when the theme names none, which Ikigai's does not. Also in: the
+toplevel-handle VRAM leak fix (7c90e4cc), no panic when every output goes or one returns
+(46419bf3), no frame committed while DPMS is off (b3de54d2). Nothing upstream touches the
+Xwayland primary retry or the failed page flip on wake. `just comp-test` passes.
 
 ## cosmic-comp
 

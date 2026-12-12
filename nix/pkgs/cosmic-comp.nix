@@ -5,15 +5,15 @@
 # hash and cargoHash together: `nix build .#cosmic-comp` reports each mismatch.
 { cosmic-comp, fetchgit, rustPlatform }:
 cosmic-comp.overrideAttrs (finalAttrs: old: {
-  version = "1.11.0-ikigai";
+  version = "1.12.0-ikigai";
   src = fetchgit {
     url = "https://github.com/runitbackdev/cosmic-comp";
-    rev = "ba9368c565583815647c1e6485ab1b9891dbe12f";
-    hash = "sha256-nIPRSrJRUrUhxE7EwknpHOnQW+hGLvbEZSO+cnJP6Dw=";
+    rev = "9eef8c031962130d53997923b95fca262421eb90";
+    hash = "sha256-PeN/r00SZBBJeJ0u/cehsI+dDDQyjA1kTmnRRdTfCok=";
   };
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) src;
-    hash = "sha256-yvx38fiJKImfIjs/AOROrkfr8aue70U61e1LY93iVoE=";
+    hash = "sha256-dXLMs8v7/gx7PZJplwUDugPlOXwEsJEExRy2POrRvxg=";
   };
   # Thin LTO, as Arch's package built it: fat LTO on the test binary takes more memory than
   # a CI runner has, and the runner dies mid-link.
