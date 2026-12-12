@@ -75,7 +75,7 @@ before=$(readlink /run/current-system)
 if [ "$check" = 1 ]; then
   echo "==> building"
   nixos-rebuild build --flake "$FLAKE"
-  nix store diff-closures /run/current-system ./result | head -60
+  dix /run/current-system ./result
   rm -f result
   exit 0
 fi
@@ -84,7 +84,7 @@ if [ "$boot" = 1 ]; then
   echo "==> building for the next boot"
   sudo nixos-rebuild boot --flake "$FLAKE"
   after=$(readlink -f /nix/var/nix/profiles/system)
-  [ "$before" = "$after" ] || nix store diff-closures "$before" "$after" | head -40 || true
+  [ "$before" = "$after" ] || dix "$before" "$after" || true
   echo "done; reboot to use it"
   exit 0
 fi
@@ -93,7 +93,7 @@ echo "==> switching"
 sudo nixos-rebuild switch --flake "$FLAKE"
 after=$(readlink /run/current-system)
 if [ "$before" != "$after" ]; then
-  nix store diff-closures "$before" "$after" | head -40 || true
+  dix "$before" "$after" || true
   if [ -n "${WAYLAND_DISPLAY:-}" ] && systemctl --user is-active -q ikigai-shell; then
     echo "==> restarting the shell"
     systemctl --user daemon-reload

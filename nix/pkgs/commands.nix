@@ -29,6 +29,7 @@
   tesseract,
   pipewire,
   nix,
+  dix,
   nixos-rebuild-ng,
   ikigai-shell,
   ikigai-shell-plugins,
@@ -157,6 +158,7 @@ in
       nix
       nixos-rebuild-ng
       systemd
+      dix
     ];
     substitutions = { inherit flake; };
   };

@@ -80,7 +80,10 @@ is how an edit to the flake is applied; `--check` builds and shows the diff with
 switching.
 
 The old generation stays in the boot menu, ten of them, so a bad update is a reboot away
-from undone. Garbage collection runs weekly and drops generations older than 14 days.
+from undone. A new generation gets three boots to reach `boot-complete.target`; one that
+never does is skipped for the one before it (`boot.loader.systemd-boot.bootCounting`).
+Garbage collection runs weekly and drops generations older than 14 days, and the store is
+deduplicated at night rather than during builds. The diff `ikigai-update` prints is `dix`'s.
 There is no package cache to prune, no orphans, no `.pacnew`, and a kernel update cannot
 unload the running kernel's modules.
 
