@@ -22,5 +22,19 @@ final: prev: {
   zed = final.writeShellScriptBin "zed" ''exec ${final.zed-editor}/bin/zeditor "$@"'';
 
   # TEMPORARY until NixOS/nixpkgs#600743 merges: the PR's package, built on our nixpkgs.
-  discord-phoenix = final.callPackage "${inputs.discord-phoenix-pr}/pkgs/by-name/di/discord-phoenix/package.nix" { };
+  # Its CEF names the timezone from readlink(/etc/localtime), one hop only, and in the FHS
+  # sandbox that hop is /.host-etc/localtime, so Discord fell back to UTC. TZ spells it out.
+  discord-phoenix =
+    let
+      unwrapped = final.callPackage "${inputs.discord-phoenix-pr}/pkgs/by-name/di/discord-phoenix/package.nix" { };
+    in
+    final.symlinkJoin {
+      inherit (unwrapped) name version meta;
+      paths = [ unwrapped ];
+      nativeBuildInputs = [ final.makeWrapper ];
+      postBuild = ''
+        wrapProgram $out/bin/discord-phoenix --run \
+          'export TZ="''${TZ:-$(readlink -f /etc/localtime | sed "s|.*/zoneinfo/||")}"'
+      '';
+    };
 }
