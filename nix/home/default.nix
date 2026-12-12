@@ -142,14 +142,6 @@ in
       enable = true;
       enableZshIntegration = true;
     };
-    # A project's flake dev shell loads on `cd` (an .envrc saying `use flake`) and is
-    # cached and rooted against garbage collection. Zed reads the same environment for
-    # its language servers.
-    programs.direnv = {
-      enable = true;
-      enableZshIntegration = true;
-      nix-direnv.enable = true;
-    };
     programs.yazi = {
       enable = true;
       enableZshIntegration = true;
