@@ -21,6 +21,8 @@ in
       package = pkgs.steam.override {
         extraEnv = {
           MANGOHUD = "1";
+          # Loaded but hidden until Right Shift + F12. read_cfg keeps MangoHud.conf in play.
+          MANGOHUD_CONFIG = "read_cfg,no_display";
         }
         // lib.optionalAttrs (cfg.gpu == "nvidia") {
           # 10 GiB per driver cache; retain cleanup so caches remain bounded.

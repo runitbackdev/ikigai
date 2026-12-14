@@ -151,8 +151,9 @@ permissions. `ikigai-doctor` checks device availability and access, not whether 
 is using it.
 
 Steam exports `MANGOHUD=1`, enabling the overlay for Vulkan games, including DXVK and
-vkd3d-proton. OpenGL games still need `mangohud %command%`. To disable the Vulkan overlay
-for one game, use `MANGOHUD=0 %command%`. MangoHud is available inside Steam's FHS
+vkd3d-proton. OpenGL games still need `mangohud %command%`. The overlay starts hidden
+(`MANGOHUD_CONFIG=read_cfg,no_display`); Right Shift + F12 shows it. To disable the Vulkan
+overlay for one game, use `MANGOHUD=0 %command%`. MangoHud is available inside Steam's FHS
 environment as well as on the system.
 
 On NVIDIA, Steam also exports `__GL_SHADER_DISK_CACHE_SIZE=10737418240` (10 GiB).
