@@ -30,7 +30,7 @@
   pipewire,
   nix,
   dix,
-  nixos-rebuild-ng,
+  nixos-rebuild,
   ikigai-shell,
   ikigai-shell-plugins,
   flake ? "/etc/nixos",
@@ -156,7 +156,7 @@ in
       coreutils
       git
       nix
-      nixos-rebuild-ng
+      nixos-rebuild
       systemd
       dix
     ];
