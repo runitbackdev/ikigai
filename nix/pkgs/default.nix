@@ -31,6 +31,13 @@ final: prev: {
         # pins one snapshot until the next flake update, so an untested build would stick.
         channel = "ptb";
       };
+      # Phoenix's x86 download carries no icon, so the PR's entry names internet-chat, which
+      # no theme here has: Vicinae and Alt+Tab drew a blank. The Electron client's download
+      # still has Discord's mark, the one its package installed until 2026-12-11.
+      icon = final.runCommandLocal "discord-icon.png" { nativeBuildInputs = [ final.brotli ]; } ''
+        brotli -dc ${final.discord.src} | tar -xf - -O files/discord.png > $out
+      '';
+      entry = "share/applications/com.discord.libdiscord.desktop";
     in
     final.symlinkJoin {
       inherit (unwrapped) name version meta;
@@ -39,6 +46,10 @@ final: prev: {
       postBuild = ''
         wrapProgram $out/bin/discord-phoenix --run \
           'export TZ="''${TZ:-$(readlink -f /etc/localtime | sed "s|.*/zoneinfo/||")}"'
+        rm -rf $out/share/applications
+        mkdir -p $out/share/applications
+        sed 's|^Icon=.*|Icon=com.discord.libdiscord|' ${unwrapped}/${entry} > $out/${entry}
+        install -Dm644 ${icon} $out/share/icons/hicolor/256x256/apps/com.discord.libdiscord.png
       '';
     };
 }
