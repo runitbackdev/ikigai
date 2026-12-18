@@ -13,11 +13,14 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
     };
-    # TEMPORARY: Discord Phoenix before nixpkgs has it (NixOS/nixpkgs#600743). Only its
-    # package files are used, built against our nixpkgs; drop this once the PR lands.
-    discord-phoenix-pr = {
-      url = "github:NixOS/nixpkgs/pull/600743/head";
-      flake = false;
+    # Discord Phoenix, stock (no client mod): nixcord's bot refreshes every channel almost
+    # daily. Only its overlay is used, built on our nixpkgs; not its Home Manager module.
+    nixcord = {
+      url = "github:4evy/nixcord";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.nixpkgs-packages.follows = "nixpkgs";
+      inputs.nixpkgs-ci.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
     };
   };
 
@@ -34,7 +37,7 @@
       nixpkgs,
       home-manager,
       zen-browser,
-      discord-phoenix-pr,
+      nixcord,
     }:
     let
       system = "x86_64-linux";
