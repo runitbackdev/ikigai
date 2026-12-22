@@ -43,7 +43,9 @@ in
         ikigai-monitor
         ikigai-icons
         ikigai-cosmic-config
-        cfg.themePackage
+        # hiPrio: cosmic-bg ships its own CosmicBackground/v1/all (the stock wallpaper) at
+        # the same system-layer path, and without it cosmic-bg's copy wins the collision.
+        (lib.hiPrio cfg.themePackage)
         adw-gtk3
         playerctl
         xdg-user-dirs
