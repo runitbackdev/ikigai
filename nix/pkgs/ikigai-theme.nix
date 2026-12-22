@@ -43,6 +43,11 @@ stdenvNoCC.mkDerivation {
     done
     substituteInPlace $out/share/cosmic/com.system76.CosmicBackground/v1/all \
       --replace-fail '/usr/local/share/backgrounds/ikigai/${name}.jpg' "$out/share/backgrounds/ikigai/${name}.jpg"
+    # cosmic-bg 1.12 reads CosmicBackground.Dark or .Light by the theme's mode, not the
+    # plain one, and ships the stock wallpaper in both: the same entry for each.
+    for m in Dark Light; do
+      cp -r $out/share/cosmic/com.system76.CosmicBackground $out/share/cosmic/com.system76.CosmicBackground.$m
+    done
 
     python3 $cursorRaster cursors/Ikigai $out/share/icons/Ikigai
     runHook postInstall

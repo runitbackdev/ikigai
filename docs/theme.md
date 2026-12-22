@@ -73,5 +73,5 @@ Verified against COSMIC 1.7.0 and the libcosmic rev cosmic-settings pins (`2a73f
 nixpkgs ships cosmic-settings at epoch 1.6.0; re-verify at the next bump.
 
 - The theme is `CosmicTheme.Dark/v2`, 37 derived keys. `.Builder` is inert outside cosmic-settings. Settings' import fails silently on any RON error, which is why `cosmic-theme-gen` exists. Upstream's shipped theme lacks `list_button`, so every component logged "Failed to load the theme" at login; ours has it.
-- Fonts and icon theme: `CosmicTk/v1`. Wallpaper: `CosmicBackground/v1/{all,same-on-all}`. Upstream's `all` has a RON bug (`#true`); don't copy it.
+- Fonts and icon theme: `CosmicTk/v1`. Wallpaper: `CosmicBackground/v1/{all,same-on-all}`, copied to `CosmicBackground.{Dark,Light}` at build time: cosmic-bg 1.12 reads the one for the theme's mode. Upstream's `all` has a RON bug (`#true`); don't copy it.
 - The greeter reads the same system theme layer. Its wallpaper comes from a user's cosmic-bg state, so it matches after first login.
