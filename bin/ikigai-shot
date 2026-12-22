@@ -20,7 +20,7 @@ color() {
   case "$c" in \#??????) echo "${c#\#}" ;; *) echo "$2" ;; esac
 }
 
-shell_has() { qs ipc -p "$SHELL_QML" show 2>/dev/null | grep -q "^target $1\$"; }
+shell_has() { grep -q "^target $1\$" < <(qs ipc -p "$SHELL_QML" show 2>/dev/null); }
 
 # notify SUMMARY BODY [IMAGE]: a toast through the notification server, with the file as
 # its picture when given.

@@ -48,13 +48,13 @@ else
   [ -f "$STATE/shell-theme.json" ] && ok theme "$STATE/shell-theme.json" || fail theme "no $STATE/shell-theme.json (the home module writes it; ikigai-update)"
   [ -f "$HOME/.config/ikigai/shell.json" ] && ok config "$HOME/.config/ikigai/shell.json" || warn config "no $HOME/.config/ikigai/shell.json (shell runs on defaults)"
   [ -f "$RUN/ikigai-session.log" ] && ok log "$RUN/ikigai-session.log ($(wc -l < "$RUN/ikigai-session.log") lines)"
-  if busctl --user --no-pager --list 2>/dev/null | grep -q '^org.freedesktop.secrets'; then ok keyring "org.freedesktop.secrets on the session bus"
+  if grep -q '^org.freedesktop.secrets' < <(busctl --user --no-pager --list 2>/dev/null); then ok keyring "org.freedesktop.secrets on the session bus"
   else warn keyring "no org.freedesktop.secrets on the session bus (nothing has asked for it yet, or gnome-keyring is off)"; fi
   [ -S "$RUN/gcr/ssh" ] && ok ssh-agent "gcr-ssh-agent at $RUN/gcr/ssh${SSH_AUTH_SOCK:+, SSH_AUTH_SOCK=$SSH_AUTH_SOCK}" || warn ssh-agent "no socket at $RUN/gcr/ssh (re-login after the first switch)"
 fi
 
 # ---- system ------------------------------------------------------------------------
-if systemctl cat greetd 2>/dev/null | grep -q ikigai-greeter; then ok greeter "greetd runs ikigai-greeter"; else fail greeter "greetd is not running ikigai-greeter"; fi
+if grep -q ikigai-greeter < <(systemctl cat greetd 2>/dev/null); then ok greeter "greetd runs ikigai-greeter"; else fail greeter "greetd is not running ikigai-greeter"; fi
 comp=$(readlink -f "$(command -v cosmic-comp 2>/dev/null)" 2>/dev/null)
 case "$comp" in
   *ikigai*) ok comp "cosmic-comp fork: ${comp#/nix/store/}" ;;
@@ -79,7 +79,7 @@ if [ -e /sys/block/zram0 ]; then
 else warn zram "no zram0 (comes up at boot)"; fi
 systemctl -q is-enabled NetworkManager-wait-online 2>/dev/null && warn boot "NetworkManager-wait-online enabled" || ok boot "nothing waits on the network at boot"
 [ "$(getent passwd "$USER" | cut -d: -f7)" = "$(command -v zsh)" ] && ok shell-login zsh || warn shell-login "login shell is not zsh"
-id -nG | tr ' ' '\n' | grep -qx docker && ok docker "in docker group" || warn docker "not in docker group (re-login after the first switch)"
+grep -qx docker < <(id -nG | tr ' ' '\n') && ok docker "in docker group" || warn docker "not in docker group (re-login after the first switch)"
 if [ -e /proc/driver/nvidia/version ]; then
   v=$(sed -n 's/.*Kernel Module  *\([0-9.]*\).*/\1/p' /proc/driver/nvidia/version | head -1)
   ok nvidia "$v"
@@ -90,7 +90,7 @@ if command -v steam >/dev/null; then
   else ok ntsync "device available; check lsof /dev/ntsync while a GE-Proton game runs to confirm use"; fi
 fi
 if command -v gamemoded >/dev/null; then
-  if ! id -nG | tr ' ' '\n' | grep -qx gamemode; then warn gamemode "not in the gamemode group in this login: gamemoderun cannot renice until you log out and in"
+  if ! grep -qx gamemode < <(id -nG | tr ' ' '\n'); then warn gamemode "not in the gamemode group in this login: gamemoderun cannot renice until you log out and in"
   else ok gamemode "group in session"; fi
 fi
 

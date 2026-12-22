@@ -10,7 +10,7 @@ if ! command -v steam >/dev/null; then
   exit 1
 fi
 # gamemode renices a game to -10 for members of its group only; groups are read at login.
-if ! id -nG | tr ' ' '\n' | grep -qx gamemode; then
+if ! grep -qx gamemode < <(id -nG | tr ' ' '\n'); then
   echo "this login is not in the gamemode group: log out and back in before gamemoderun can renice"
 fi
 echo "MangoHud is enabled for Vulkan games."
