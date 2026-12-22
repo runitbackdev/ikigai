@@ -77,6 +77,7 @@
 
       packages.${system} = {
         inherit (pkgs)
+          agent-browser
           cosmic-comp
           gpu-screen-recorder
           ikigai-session

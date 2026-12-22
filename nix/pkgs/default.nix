@@ -4,6 +4,8 @@
 final: prev: {
   cosmic-comp = final.callPackage ./cosmic-comp.nix { cosmic-comp = prev.cosmic-comp; };
 
+  agent-browser = final.callPackage ./agent-browser.nix { agent-browser = prev.agent-browser; };
+
   ikigai-session = final.callPackage ./ikigai-session.nix { };
   ikigai-monitor = final.callPackage ./ikigai-monitor.nix { };
   ikigai-shell-plugins = final.callPackage ./ikigai-shell-plugins.nix { };

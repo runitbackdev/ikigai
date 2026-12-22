@@ -93,6 +93,13 @@ A developer box downloads binaries all day: mise's toolchains, Zed's language se
 Claude Code's installer. nix-ld gives them the loader and a generous library list
 (`compat.nix`), envfs the `/usr/bin` shebangs.
 
+## The agents' browser
+
+`agent-browser` gives coding agents a Chromium of their own to load, click and screenshot
+pages in. `nix/pkgs/agent-browser.nix` points it at the store's Chromium and at a Wayland
+socket that does not exist, so it is always headless and cannot take focus. Each Claude Code
+session gets its own browser, started on first use and closed after 10 idle minutes. The skill in `config/claude/skills` tells Claude to use it.
+
 ## Fixes
 
 - ssh notices a dropped connection within a minute (`programs.ssh.extraConfig`; `~/.ssh/config` wins).

@@ -45,6 +45,7 @@ in
     # ---- the dev stack, per user ---------------------------------------------------
     home.packages = with pkgs; [
       claude-code
+      agent-browser
       nixd
       gh
       just
@@ -68,6 +69,12 @@ in
       EDITOR = "zed --wait";
       VISUAL = "zed --wait";
     };
+
+    # The browser Claude Code uses, headless (nix/pkgs/agent-browser.nix), and the skill that
+    # tells it so. Only this skill is linked; the rest of ~/.claude is the user's.
+    home.file.".claude/skills/agent-browser/SKILL.md".source = (
+      seeds + "/claude/skills/agent-browser/SKILL.md"
+    );
 
     # ---- shell ---------------------------------------------------------------------
     programs.zsh = {
