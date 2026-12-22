@@ -14,7 +14,7 @@ curl -fsSL "https://github.com/ful1e5/Bibata_Cursor/archive/refs/tags/$REV.tar.g
 rm -rf "$DEST"
 mkdir -p "$DEST"
 # svg/modern is symlinks into svg/groups; copy what they point at.
-cp -rL "$WORK/svg/modern" "$DEST/svg"
+cp -RL "$WORK/svg/modern" "$DEST/svg"
 cp "$WORK/configs/normal/x.build.toml" "$DEST/hotspots.toml"
 cp "$WORK/LICENSE" "$DEST/LICENSE"
 echo "vendored cursors/bibata ($(find "$DEST/svg" -name '*.svg' | wc -l) SVGs) @ $REV"
