@@ -37,6 +37,12 @@ Upstream now reads the cursor theme from the COSMIC theme first (85a8874a) and
 toplevel-handle VRAM leak fix (7c90e4cc), no panic when every output goes or one returns
 (46419bf3), no frame committed while DPMS is off (b3de54d2). Nothing upstream touches the
 Xwayland primary retry or the failed page flip on wake. `just comp-test` passes.
+Rebased again on 2026-12-22 (cosmic-comp 2a9fa03a, smithay f9782754 as upstream pins it). The
+other forks carry nothing and were fast-forwarded to upstream the same day (cosmic-protocols
+7410f60f, xdg-desktop-portal-cosmic d48ec8b5, cosmic-settings-daemon 966416c8, smithay master);
+the flake still installs nixpkgs' portal and daemon. One conflict, in the `set_focus` commit:
+upstream 93efbab6 keeps the keyboard on the lock surface while locked and moves it there when
+nothing valid holds it, so ours now covers exclusive layers only.
 
 ## cosmic-comp
 
@@ -72,7 +78,8 @@ and could see the same blink.
 
 Fixed on the fork 2026-09-15: the overlay rule is one function shared by both, and
 `set_focus` keeps the focus-stack append but leaves the keyboard alone while an overlay is
-up, so the window is next once it goes. A few lines. Not sent upstream yet.
+up, so the window is next once it goes. A few lines. Not sent upstream yet. Since the
+2026-12-22 rebase it leaves session locks to upstream's own check (93efbab6).
 
 ### In kiosk mode the child's exit goes unnoticed until something else wakes the loop
 

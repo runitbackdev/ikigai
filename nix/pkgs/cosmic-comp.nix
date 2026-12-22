@@ -8,12 +8,12 @@ cosmic-comp.overrideAttrs (finalAttrs: old: {
   version = "1.12.0-ikigai";
   src = fetchgit {
     url = "https://github.com/runitbackdev/cosmic-comp";
-    rev = "9eef8c031962130d53997923b95fca262421eb90";
-    hash = "sha256-PeN/r00SZBBJeJ0u/cehsI+dDDQyjA1kTmnRRdTfCok=";
+    rev = "ddd86fcace32d9a33e2671786b0a289423bf4122";
+    hash = "sha256-vINgKub0iCL4WErbOwBlGMY1YLrMWUJ6CRZjKIFokAI=";
   };
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) src;
-    hash = "sha256-dXLMs8v7/gx7PZJplwUDugPlOXwEsJEExRy2POrRvxg=";
+    hash = "sha256-WvkfhItC0G+tRG1MaKDVdo42Gp1Jqwf+9G4D3RUD55Q=";
   };
   # Thin LTO, as Arch's package built it: fat LTO on the test binary takes more memory than
   # a CI runner has, and the runner dies mid-link.
