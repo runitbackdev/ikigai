@@ -8,6 +8,6 @@ set -euo pipefail
 comp=${1:-cosmic-comp}; shift || true
 tree=$(cd "$(dirname "$0")/.." && pwd)
 cfg=$(mktemp -d); trap 'rm -rf "$cfg"' EXIT
-cp -r "$tree/config/cosmic/." "$cfg/cosmic/"
+cp -R "$tree/config/cosmic/." "$cfg/cosmic/"
 export XDG_CONFIG_HOME=$cfg XCURSOR_PATH=$tree/themes/ikigai/cursors XCURSOR_THEME=Ikigai XCURSOR_SIZE=24 RUST_BACKTRACE=1
 exec "$comp" --no-xwayland "${@:-ghostty}"
