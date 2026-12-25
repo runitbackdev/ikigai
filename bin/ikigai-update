@@ -100,4 +100,12 @@ if [ "$before" != "$after" ]; then
     systemctl --user restart ikigai-bridge.service ikigai-shell.service
   fi
 fi
+# The switch restarts changed user units before it rebuilds /run/wrappers, so gamemoded
+# comes back through the old wrapper as the old build. polkit's rule names the new build's
+# helpers, and every game launch then asks for a password, once per helper.
+gm=$(systemctl --user show gamemoded.service -p MainPID --value 2>/dev/null || echo 0)
+if [ "${gm:-0}" != 0 ] && [ "$(readlink "/proc/$gm/exe")" != "$(readlink -f /run/current-system/sw/bin/gamemoded)" ]; then
+  echo "==> restarting gamemoded"
+  systemctl --user restart gamemoded.service || true
+fi
 echo "done; log out for session or greeter changes"
